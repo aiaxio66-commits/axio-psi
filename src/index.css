@@ -1,0 +1,221 @@
+:root {
+  /* PSI Palette - Bolder and richer */
+  --primary-orange: #FF7F11;
+  /* Vibrant Orange */
+  --orange-light: #FFF0E0;
+  --secondary-green: #7CB518;
+  /* Vibrant Green */
+  --green-light: #F1F8E9;
+
+  --grey-dark: #374151;
+  /* Text/Important */
+  --grey-medium: #6B7280;
+  /* Secondary Text */
+  --grey-light: #F3F4F6;
+  /* Backgrounds */
+  --grey-border: #E5E7EB;
+
+  --bg-color: #F9FAFB;
+  --card-bg: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+
+  /* Modern "Soft" Edges */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-full: 9999px;
+
+  /* Bolder Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(255, 127, 17, 0.2);
+}
+
+.dark-mode {
+  --bg-color: #111827;
+  --card-bg: #1F2937;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --grey-light: #374151;
+  --grey-border: #374151;
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  /* Outfit is great for bold/soft geometric feel */
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  line-height: 1.6;
+}
+
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Updated Main Content for Sidebar spacing */
+.main-content {
+  height: 100%;
+  margin-left: 100px;
+  /* Aligned with sidebar */
+  width: calc(100% - 100px);
+  padding: 40px;
+  /* More breathing room */
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Typography - Bolder */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 800;
+  /* Extra Bold */
+  letter-spacing: -0.03em;
+  /* Tight "neat" tracking */
+  color: var(--text-primary);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+/* Bolder, softer cards */
+.card,
+.glass-panel {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--grey-border);
+  padding: 25px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-orange);
+}
+
+/* Grid Layouts */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* Slightly wider cards */
+  gap: 30px;
+  /* More space */
+}
+
+/* Buttons - Soft & Bold */
+.btn {
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--primary-orange);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 127, 17, 0.3);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 127, 17, 0.4);
+}
+
+.btn-secondary {
+  background: var(--secondary-green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(124, 181, 24, 0.3);
+}
+
+/* Specific Utilities */
+.text-orange {
+  color: var(--primary-orange);
+}
+
+.text-green {
+  color: var(--secondary-green);
+}
+
+.text-grey {
+  color: var(--grey-medium);
+}
+
+.bg-orange-soft {
+  background-color: var(--orange-light);
+  color: var(--primary-orange);
+}
+
+.bg-green-soft {
+  background-color: var(--green-light);
+  color: var(--secondary-green);
+}
+
+/* Inputs with soft edges */
+input,
+select,
+textarea {
+  border-radius: var(--radius-full);
+  border: 2px solid var(--grey-border);
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 4px var(--orange-light);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grey-border);
+  border-radius: 10px;
+  border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--grey-medium);
+}
